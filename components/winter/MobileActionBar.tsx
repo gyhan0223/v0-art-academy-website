@@ -47,36 +47,34 @@ export default function MobileActionBar() {
           // 상담·전화·방문 예약의 세 경로. 톡톡·문자는 상담 영역에서 제공한다.
           data-winter-placement="winter_mobile_bar"
           aria-label="윈터스쿨 상담과 방문 예약"
-          className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-[1.6fr_0.8fr_1fr] gap-2 border-t border-white/10 bg-black/90 px-3 pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-md md:hidden"
+          className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-[1.6fr_0.8fr_1.2fr] gap-2 border-t border-white/10 bg-black/90 px-3 pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-md md:hidden"
         >
-          <Link
-            href={CONSULT_HREF}
-            onClick={goToConsult}
-            aria-label="우리 아이에게 맞는지 상담하기"
-            className="flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl bg-accent px-1 py-2 text-black"
-          >
-            <PenLine size={17} />
-            <span className="text-xs font-bold">아이에게 맞는지 상담</span>
-          </Link>
-          <a
-            href={CAMP_INFO.phoneTel}
-            aria-label={`전화 문의 ${CAMP_INFO.phone}`}
-            className="flex flex-col items-center gap-1 rounded-xl border border-white/15 py-2 text-white"
-          >
-            <Phone size={17} />
-            <span className="text-[11px] font-medium">전화</span>
-          </a>
-          {/* 예약은 채워진 초록 — 톡톡(테두리)과 한눈에 구분된다 */}
           <a
             href={NAVER_BOOKING_WINTER_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="네이버에서 방문 일정 예약하기"
-            className="flex flex-col items-center gap-1 rounded-xl bg-[#03C75A] py-2 text-white"
+            aria-label="네이버에서 방문 상담 예약"
+            className="flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl bg-[#03C75A] px-1 py-2 text-black"
           >
-            <CalendarCheck size={17} />
-            <span className="text-xs font-bold">방문 예약</span>
+            <CalendarCheck size={17} aria-hidden />
+            <span className="text-xs font-bold">방문 상담 예약</span>
           </a>
+          <a
+            href={CAMP_INFO.phoneTel}
+            aria-label={`홍대 본원 전화 ${CAMP_INFO.phone}`}
+            className="flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl border border-white/15 py-2 text-white"
+          >
+            <Phone size={17} aria-hidden />
+            <span className="text-xs font-medium">본원 전화</span>
+          </a>
+          <Link
+            href={CONSULT_HREF}
+            onClick={goToConsult}
+            className="flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl border border-white/15 px-1 py-2 text-white"
+          >
+            <PenLine size={17} aria-hidden />
+            <span className="text-xs font-medium">전화 상담 요청</span>
+          </Link>
         </motion.div>
       )}
     </AnimatePresence>

@@ -19,6 +19,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   Phone,
@@ -44,6 +45,7 @@ import {
   getCapacityLabel,
 } from "@/lib/winter-camp";
 import { REPORT_SAMPLE } from "@/lib/winter-report";
+import { getPhotosByCategory } from "@/lib/winter-gallery";
 import CtaBand from "@/components/winter/CtaBand";
 import ManagementOverview from "@/components/winter/ManagementOverview";
 import {
@@ -159,21 +161,17 @@ export default function WinterLanding() {
         <WinterTabs className="relative z-10 mx-auto w-full max-w-4xl" />
 
         <div className="relative z-10 mx-auto flex max-w-4xl flex-1 flex-col items-center justify-center pt-4 text-center md:pt-8">
-          <p className="mb-1 text-xs md:mb-2.5 md:text-sm tracking-[0.3em] text-accent uppercase">
-            최상위권 미대 전문
+          <p className="mb-2 text-sm font-semibold text-accent">
+            {CAMP_INFO.name} · 홍대 본원
           </p>
-          <p className="mb-2 text-[13px] md:mb-4 md:text-sm tracking-[0.2em] text-white/60">
-            {CAMP_INFO.name} · 홍대 본원 기숙
-          </p>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight leading-tight text-white break-keep">
-            학과·실기·생활을
-            <br />
-            함께 관리하는 8주
+          <h1 className="text-[clamp(1.875rem,8vw,2.5rem)] font-black leading-tight tracking-tight text-white break-keep md:text-6xl lg:text-7xl">
+            미대입시 8주 기숙 윈터스쿨
           </h1>
-          <p className="mt-3 text-base md:mt-5 md:text-xl text-white/75 break-keep">
-            예비 고2·고3과 재수생 선행반의 겨울 8주.
-            <br className="md:hidden" /> 평일은 학과 직강, 주말은 대학교 유형
-            실기.
+          <p className="mt-3 text-sm leading-relaxed text-white/80 break-keep md:mt-5 md:text-xl">
+            평일 국어·영어·탐구 직강, 주말 목표 대학 유형 실기
+          </p>
+          <p className="mt-2 text-sm font-semibold text-white md:text-base">
+            {CAMP_INFO.period}
           </p>
 
           <div
@@ -217,27 +215,39 @@ export default function WinterLanding() {
             {WINTER_CONSULT_DESCRIPTION}
           </p>
 
-          <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[13px] md:text-sm text-white/70">
-            {["홍대 본원", "학과 직강", "실기 주말 집중", "기숙"].map(
-              (chip) => (
-                <li
-                  key={chip}
-                  className="rounded-full border border-white/15 px-3.5 py-1.5"
-                >
-                  {chip}
-                </li>
-              ),
-            )}
-          </ul>
         </div>
       </section>
 
       {/* ============ [2] 대상 · 정원 · 기간 ============ */}
       <section className="border-y border-white/5 bg-[#05050a] px-6 py-20 md:py-24">
         <div className="mx-auto max-w-4xl">
+          <h2 className="text-2xl font-bold text-white md:text-3xl">
+            내 상황에 맞는 겨울 준비
+          </h2>
+          <div className="mt-5 grid gap-3 md:grid-cols-3">
+            {[
+              { title: "예비 고2 (현재 고1)", detail: "미대 준비 방향 잡기", href: "/winter/grade-11", placement: "winter_grade11" },
+              { title: "예비 고3 (현재 고2)", detail: "목표 대학 기준으로 우선순위 정하기", href: "/winter/grade-12", placement: "winter_grade12" },
+              { title: "재수 준비생", detail: "수능 이후 재수 계획 점검하기", href: "/winter/retake", placement: "winter_retake" },
+            ].map(({ title, detail, href, placement }) => (
+              <Link
+                key={href}
+                href={href}
+                data-winter-placement={placement}
+                className="flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/5 p-4 transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
+              >
+                <span>
+                  <span className="block font-bold text-white">{title}</span>
+                  <span className="mt-1 block text-sm text-white/75">{detail}</span>
+                </span>
+                <ArrowRight size={17} className="shrink-0 text-accent" aria-hidden />
+              </Link>
+            ))}
+          </div>
+
           <motion.div
             {...fadeUp}
-            className="grid grid-cols-2 gap-3 md:grid-cols-4"
+            className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4"
           >
             {[
               { label: "대상", value: CAMP_INFO.target },
@@ -271,16 +281,6 @@ export default function WinterLanding() {
             여는 파주 기숙학원으로 그대로 이어집니다.
           </motion.p>
 
-          <motion.div {...fadeUp} className="mt-5 text-center" data-winter-placement="winter_grade11">
-            <Link
-              href="/winter/grade-11"
-              className="inline-flex items-center gap-2 text-sm font-medium text-accent underline underline-offset-4 transition-opacity hover:opacity-80"
-            >
-              예비 고2 겨울 준비 살펴보기
-              <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-          </motion.div>
-
           {/* 재수생 학부모가 가장 먼저 묻는 것 — "2월 말에 끝나면 그다음은" */}
           <motion.div {...fadeUp} className="mt-8">
             <Link
@@ -306,6 +306,43 @@ export default function WinterLanding() {
               </span>
             </Link>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="px-6 py-12 md:py-20">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="text-2xl font-bold text-white md:text-3xl">
+            실기실과 생활관을 먼저 확인하세요
+          </h2>
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            {(["실기실", "기숙사"] as const)
+              .flatMap((category) => getPhotosByCategory(category).slice(0, 1))
+              .map((photo) => (
+                <figure key={photo.src} className="overflow-hidden rounded-xl border border-white/15">
+                  <div className="relative aspect-[4/3]">
+                    <Image src={photo.src} alt={photo.caption} fill sizes="(max-width: 768px) 45vw, 430px" className="object-cover" />
+                  </div>
+                  <figcaption className="px-3 py-2 text-sm text-white/80">{photo.caption}</figcaption>
+                </figure>
+              ))}
+          </div>
+          <Link href="/winter/gallery" className="mt-4 inline-block text-sm font-semibold text-accent underline underline-offset-4">
+            공간 사진과 기숙 생활 안내 보기
+          </Link>
+
+          <div className="mt-6 rounded-2xl border border-white/15 bg-white/5 p-5 md:p-7" data-winter-placement="winter_visit_preview">
+            <h3 className="text-lg font-bold text-white">방문 상담에서 확인하는 것</h3>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-white/80">
+              <li>현재 성적과 실기 준비 상황</li>
+              <li>이번 겨울에 먼저 보완할 학과·실기 과제</li>
+              <li>생활관과 실기실, 기숙 생활 방식</li>
+            </ul>
+            <NaverBookingButton
+              href={NAVER_BOOKING_WINTER_URL}
+              label="방문 상담 예약"
+              className="mt-4 min-h-11 px-5 py-2 text-sm"
+            />
+          </div>
         </div>
       </section>
 

@@ -501,32 +501,14 @@ export default function WinterLanding() {
               8주 전 과정 수강료
             </p>
             <p className="mt-4 text-3xl md:text-4xl font-black text-white">
-              {CAMP_INFO.tuition}
+              방문 상담 안내
             </p>
             <p className="mt-3 text-[15px] md:text-base leading-relaxed text-white/70 break-keep">
               {CAMP_INFO.tuitionIncludes}
             </p>
-            <p className="mt-2.5 text-sm leading-relaxed text-white/60 break-keep">
-              수강료는 학생별 과정 구성에 따라 달라져, 상담을 통해 정확히
-              안내드립니다.
+            <p className="mt-4 text-sm text-white/75">
+              학생별 수업 구성과 등록 조건은 방문 상담에서 안내드립니다.
             </p>
-            <Link
-              href="/winter/grade-11#camp"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm text-accent underline-offset-4 hover:underline"
-            >
-              8주 일괄 등록 비용 구성 보기
-              <ArrowRight size={14} />
-            </Link>
-
-            {/* 일괄 등록 할인 (얼리버드) */}
-            <div className="mt-7 rounded-xl border border-accent/30 bg-accent/[0.06] px-6 py-5">
-              <p className="text-xs tracking-[0.25em] text-accent uppercase">
-                Early Bird
-              </p>
-              <p className="mt-2 text-base md:text-lg font-bold text-white break-keep">
-                {CAMP_INFO.earlyBird}
-              </p>
-            </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <a

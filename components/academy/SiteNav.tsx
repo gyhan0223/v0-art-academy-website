@@ -11,8 +11,7 @@ import {
   getRemainingLabel,
   getRemainingTotal,
 } from "@/lib/winter-camp";
-import { CONSULT_HREF, goToConsult } from "@/components/winter/shared";
-import { CAMPUSES } from "@/lib/contact";
+import { CAMPUSES, NAVER_BOOKING_WINTER_URL } from "@/lib/contact";
 import { CONSULTING_INFO } from "@/lib/consulting";
 import {
   FINAL_IS_RECRUITING,
@@ -453,13 +452,14 @@ export default function SiteNav() {
                 엉뚱한 캠퍼스로 접수된다 — 눌렀을 때 캠퍼스를 먼저 고르게 한다.
                 버튼 두 개를 나란히 두면 헤더가 좁아져 메뉴가 두 줄로 접힌다. */}
             {isWinterPage ? (
-              <Link
-                href={CONSULT_HREF}
-                onClick={goToConsult}
+              <a
+                href={NAVER_BOOKING_WINTER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-black transition-opacity hover:opacity-85"
               >
-                상담 예약
-              </Link>
+                방문 상담 예약
+              </a>
             ) : (
               <div
                 className="relative"
@@ -658,16 +658,15 @@ export default function SiteNav() {
             {/* 모바일은 폭이 넉넉하니 고르는 단계 없이 캠퍼스별 버튼을 바로 둔다 */}
             <li className="space-y-2 px-6 pt-5">
               {isWinterPage ? (
-                <Link
-                  href={CONSULT_HREF}
-                  onClick={(e) => {
-                    closeMobileMenu();
-                    goToConsult(e);
-                  }}
+                <a
+                  href={NAVER_BOOKING_WINTER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeMobileMenu}
                   className="block rounded-md bg-accent px-4 py-3 text-center text-sm font-medium text-black"
                 >
-                  상담 예약하기
-                </Link>
+                  방문 상담 예약
+                </a>
               ) : (
                 CAMPUSES.map((campus) => (
                   <a

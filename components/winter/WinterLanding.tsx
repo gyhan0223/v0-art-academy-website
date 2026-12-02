@@ -346,6 +346,46 @@ export default function WinterLanding() {
         </div>
       </section>
 
+      <section aria-labelledby="winter-faq-title" className="border-y border-white/5 bg-[#05050a] px-6 py-12 md:py-16">
+        <div className="mx-auto max-w-4xl">
+          <h2 id="winter-faq-title" className="text-2xl font-bold text-white md:text-3xl">
+            방문 상담과 기숙 생활 FAQ
+          </h2>
+          <div className="mt-5 divide-y divide-white/10 rounded-xl border border-white/15">
+            {[
+              {
+                question: "방문 상담은 어떻게 예약하나요?",
+                answer: "네이버 예약에서 날짜와 시간을 선택해 신청해 주세요. 홍대 본원에서 신청을 확인한 뒤 예약을 확정합니다.",
+              },
+              {
+                question: "상담에 무엇을 가져가면 되나요?",
+                answer: "최근 성적표나 실기작이 있다면 가져오세요. 준비된 자료를 바탕으로 이번 겨울에 보완할 학과·실기 과제를 함께 살펴봅니다.",
+              },
+              {
+                question: "기숙 중 휴대폰을 사용하거나 부모님과 통화할 수 있나요?",
+                answer: "휴대폰은 집에 두고 입소하며 기숙 기간에는 소지하지 않습니다. 학생과 통화가 필요하면 홍대 본원으로 전화해 주세요.",
+              },
+              {
+                question: "남녀 생활관과 야간 관리는 어떻게 운영되나요?",
+                answer: "남학생과 여학생의 생활관을 분리해 운영하고, 야간에도 관리 인력이 상주합니다.",
+              },
+              {
+                question: "기숙 중 아이가 아프면 어떻게 하나요?",
+                answer: "건강에 이상이 있으면 관리 인력이 병원에 동행하고, 학부모님께 즉시 연락드립니다.",
+              },
+            ].map(({ question, answer }) => (
+              <details key={question} className="group px-4 md:px-5">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-accent md:text-base [&::-webkit-details-marker]:hidden">
+                  {question}
+                  <span aria-hidden className="shrink-0 text-lg text-accent group-open:rotate-45">+</span>
+                </summary>
+                <p className="pb-4 text-sm leading-relaxed text-white/80 break-keep">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ============ [3] 왜 학과가 먼저인가 ============ */}
       <section className="px-6 py-24 md:py-32">
         <div className="mx-auto max-w-5xl">

@@ -1,4 +1,6 @@
-import { CAMP_INFO, WINTER_CAMP_TUITION } from "@/lib/winter-camp";
+import { CAMP_INFO } from "@/lib/winter-camp";
+
+export { default as Grade11Tuition } from "@/components/winter/WinterCampTuition";
 import {
   WEEKDAY_SCHEDULE,
   WEEKEND_SCHEDULE,
@@ -27,39 +29,6 @@ const reportContents = [
   { title: "생활 기록", description: "출결과 자습 참여, 기상·취침 등 하루 일과를 살펴봅니다." },
   { title: "다음 계획", description: "선생님이 잘한 점과 어려운 점을 짚고, 다음 2주의 공부 계획을 안내합니다." },
 ];
-
-export function Grade11Tuition() {
-  const { winterFirstFourWeeks, discountedFinalFourWeeks } = WINTER_CAMP_TUITION;
-  const total = winterFirstFourWeeks + discountedFinalFourWeeks;
-
-  return (
-    <div className="g11-tuition">
-      <p className="g11-tuition-label">겨울캠프 전용 요금 구성</p>
-      <p className="g11-tuition-total">
-        <span>8주 일괄 등록 총액</span>
-        <strong>{total.toLocaleString("ko-KR")}<span>원</span></strong>
-      </p>
-      <p className="g11-tuition-includes">학과·실기·기숙·식사·독서실 포함</p>
-      <p className="g11-tuition-excludes">수학·서류전형 지도 비용 별도</p>
-      <p className="g11-tuition-condition">8주 일괄 등록 시 뒤 4주 할인 적용</p>
-      <details className="g11-tuition-details">
-        <summary>비용 자세히 보기<span aria-hidden="true">+</span></summary>
-        <div className="g11-tuition-breakdown">
-          <div className="g11-tuition-period">
-            <h4>겨울캠프 8주 비용 구성</h4>
-            <ul>
-              <li><span>첫 4주 적용금액</span><strong>{winterFirstFourWeeks.toLocaleString("ko-KR")}원</strong></li>
-              <li><span>뒤 4주 할인 적용</span><strong>{discountedFinalFourWeeks.toLocaleString("ko-KR")}원</strong></li>
-            </ul>
-            <p className="g11-tuition-subtotal g11-tuition-payable"><span>8주 총액</span><strong>{total.toLocaleString("ko-KR")}원</strong></p>
-          </div>
-          <p>겨울캠프는 별도 요금 기준을 적용합니다. 위 금액은 8주 일괄 등록 기준입니다.</p>
-          <a href="/tuition">교습비 고지 확인 ↗</a>
-        </div>
-      </details>
-    </div>
-  );
-}
 
 function ScheduleBlock({ block }: { block: TimeBlock }) {
   return (
